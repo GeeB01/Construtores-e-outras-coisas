@@ -13,35 +13,88 @@
 class Produto
 {
     public string Nome { get; set; }
-    public double Preco { get; set; }
+    public double Preco { get; private set; }
 
     public Produto(string nome, double preco)
     {
         Nome = nome;
         Preco = preco;
+
+        if(Preco < 0)
+        {
+            Console.WriteLine("preço invalido");
+            return;
+        }
     }
 }
 class Usuario
 {
     public string Nome { get; set; }
-    public string Senha { get; set; }
+    private string Senha { get; set; }
 
     public Usuario(string nome, string senha)
     {
         Nome = nome;
         Senha = senha;
     }
+    
+    public bool ValidarSenha(string senha)
+    {
+        return Senha == senha;
+    }
 }
 
 class ContaBancaria
 {
-    public string Titular { get; set; }
-    public double Saldo { get; set; }
+    public string Titular { get; private set; }
+    public double Saldo { get; private set; }
 
     public ContaBancaria(string titular, double saldo)
     {
         Titular = titular;
         Saldo = saldo;
+    }
+
+    public void Depositar(double valor)
+    {
+        if (valor <= 0)
+        {
+            Console.WriteLine("Valor invalido");
+            return;
+        }
+        Saldo += valor;
+    }
+
+    public void Sacar(double valor)
+    {
+        if (valor > Saldo)
+        {
+            Console.WriteLine("valor insuficiente");
+            return;
+        }
+        Saldo -= valor;
+    }
+}
+
+class Aluno
+{
+    public string Nome { get; private set; }
+    public double Nota {  get; private set; }
+
+    public Aluno(string nome, double nota)
+    {
+        Nome = nome;
+        Nota = nota;
+
+        if (nota < 0 || nota > 10 )
+        {
+            throw new ArgumentException("Nota deve ser entre 0 e 10 ");
+
+        Nome = nome;
+        Nota = nota;
+            
+        }
+        
     }
 }
 class Program
@@ -73,25 +126,15 @@ class Program
         Pessoa pessoa = new Pessoa("gabriel", 123);
         Pessoa pessoa2 = new Pessoa("Gabriella", 157);
 
-        Produto produto = new Produto("mesa",15.35);
+        Produto produto = new Produto("mesa",-15.35);
 
-        produto.Preco = 12.99;
-        produto.Nome = "Copo";
+        Usuario u = new Usuario("alguma coisa", "15789");
 
-        pessoa.Nome = "Gabriel";
-        pessoa.Idade = 29;
+        Aluno alice = new Aluno("Algo", 10);
 
-        pessoa2.Nome = "Gabriella";
-        pessoa2.Idade = 29;
-
-        Console.WriteLine(pessoa);
-        Console.WriteLine(pessoa.Nome);
-        Console.WriteLine(pessoa.Idade);
-        Console.WriteLine(pessoa2.Nome);
-        Console.WriteLine(pessoa2.Idade);
-        Console.WriteLine(produto.Nome);
+        Console.WriteLine(u.ValidarSenha("15789"));
+        Console.WriteLine(alice.Nome);
         Console.WriteLine(produto.Preco);
-
     }
 
 

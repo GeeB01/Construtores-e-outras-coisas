@@ -53,8 +53,18 @@ class ContaBancaria
     {
         Titular = titular;
         Saldo = saldo;
+        if(Saldo < 0) 
+        {
+            Console.WriteLine("Saldo não pode ser negativo. Valor inicial definido como 0");
+            Saldo = 0;
+            return;
+        }
     }
-
+    public ContaBancaria(string titular)
+    {
+        Titular = titular;
+        Saldo = 0;
+    }
     public void Depositar(double valor)
     {
         if (valor <= 0)
@@ -83,9 +93,6 @@ class Aluno
 
     public Aluno(string nome, double nota)
     {
-        Nome = nome;
-        Nota = nota;
-
         if (nota < 0 || nota > 10 )
         {
             throw new ArgumentException("Nota deve ser entre 0 e 10 ");
@@ -123,18 +130,25 @@ class Program
     static List<Usuario> usuarios = new List<Usuario>();
     static void Main(string[] args)
     {
-        Pessoa pessoa = new Pessoa("gabriel", 123);
-        Pessoa pessoa2 = new Pessoa("Gabriella", 157);
+        string var1; 
+        double var2;
+        Console.WriteLine("Digite o nome do titular");
+        var1 = Console.ReadLine();
+        Console.WriteLine("Digite valor de saldo inicial");
+        var2 = double.Parse(Console.ReadLine());
+        ContaBancaria conta1 = new ContaBancaria(var1,var2);
 
-        Produto produto = new Produto("mesa",-15.35);
+        Console.WriteLine("Digite o nome do titular");
+        var1 = Console.ReadLine();
+        ContaBancaria conta2 = new ContaBancaria(var1);
 
-        Usuario u = new Usuario("alguma coisa", "15789");
+        Console.WriteLine($"Nome do Titular :{conta1.Titular}\nSaldo:{conta1.Saldo}");
+        Console.WriteLine("Escolha valor para depositar");
+        var2 = double.Parse(Console.ReadLine());
+        conta1.Depositar(var2);
+        Console.WriteLine($"Saldo atualizado é de:{conta1.Saldo}");
+        Console.WriteLine($"Nome do Titular :{conta2.Titular}\nSaldo restante:{conta2.Saldo}");
 
-        Aluno alice = new Aluno("Algo", 10);
-
-        Console.WriteLine(u.ValidarSenha("15789"));
-        Console.WriteLine(alice.Nome);
-        Console.WriteLine(produto.Preco);
     }
 
 

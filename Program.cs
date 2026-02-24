@@ -1,4 +1,6 @@
-﻿class Pessoa
+﻿using System.ComponentModel;
+
+class Pessoa
 {
     public string Nome { get; set; }
     public int Idade { get; set; }
@@ -9,6 +11,17 @@
         Idade = idade;
     }
 
+}
+
+class Funcionario : Pessoa
+{
+    public double Salario { get; set; }
+    public Funcionario(string nome, int idade, double salario) 
+        : base(nome, idade)
+    {
+        Salario = salario;
+    }
+    
 }
 class Produto
 {
@@ -44,10 +57,10 @@ class Usuario
     }
 }
 
-class ContaBancaria
+class ContaBancaria : IConta
 {
     public string Titular { get; private set; }
-    public double Saldo { get; private set; }
+    public double Saldo { get; protected set; }
 
     public ContaBancaria(string titular, double saldo)
     {
@@ -75,7 +88,7 @@ class ContaBancaria
         Saldo += valor;
     }
 
-    public void Sacar(double valor)
+    public virtual void Sacar(double valor)
     {
         if (valor > Saldo)
         {
@@ -86,6 +99,54 @@ class ContaBancaria
     }
 }
 
+class ContaCorrente : ContaBancaria
+{
+    public double Limite {  get; private set; }
+    public ContaCorrente(string titular, double saldo, double limite) 
+        :base(titular, saldo)
+    {
+        Limite = limite; 
+    }
+    public override void Sacar(double valor)
+    {
+        if (valor > Saldo + Limite)
+        {
+            Console.WriteLine("Saldo + Limite insuficiente");
+            return;
+        }
+            Saldo -= valor;       
+              
+    }
+}
+
+class ContaPoupanca : ContaBancaria
+{
+    public ContaPoupanca(string titular, double saldo) : base(titular, saldo)
+    {
+
+    }
+    public override void Sacar(double valor)
+    {
+        if(valor > Saldo)
+        {
+            Console.WriteLine("Sem limite para saque");
+            return;
+        }
+        Saldo -= valor;
+    }
+    public void RenderJuros(double taxa)
+    {
+        Saldo += Saldo * taxa;
+        Console.WriteLine("Juros rendendo... ");
+        return;
+    }
+}
+
+interface IConta
+{
+    void Depositar(double valor);
+    void Sacar(double valor);
+}
 class Aluno
 {
     public string Nome { get; private set; }
@@ -94,13 +155,13 @@ class Aluno
     public Aluno(string nome, double nota)
     {
         if (nota < 0 || nota > 10 )
-        {
+        
             throw new ArgumentException("Nota deve ser entre 0 e 10 ");
 
         Nome = nome;
         Nota = nota;
             
-        }
+        
         
     }
 }
@@ -129,7 +190,21 @@ class Program
     }
     static List<Usuario> usuarios = new List<Usuario>();
     static void Main(string[] args)
-    {
+    {  
+        ContaCorrente cc = new ContaCorrente("Gabriel", 100, 300);
+        ContaPoupanca c1 = new ContaPoupanca("ola", 500);
+        Console.WriteLine(cc.Saldo);
+        cc.Depositar(100);
+        Console.WriteLine(cc.Saldo);
+        cc.Sacar(201);
+        Console.WriteLine(cc.Saldo);
+        Console.WriteLine(cc.Limite);
+        c1.Sacar(1);
+        Console.WriteLine(c1.Saldo);
+        c1.RenderJuros(0.02);
+        Console.WriteLine(c1.Saldo);
+
+        /*Funcionario gabriel = new Funcionario("ola", 248,5748);
         string var1; 
         double var2;
         Console.WriteLine("Digite o nome do titular");
@@ -148,7 +223,7 @@ class Program
         conta1.Depositar(var2);
         Console.WriteLine($"Saldo atualizado é de:{conta1.Saldo}");
         Console.WriteLine($"Nome do Titular :{conta2.Titular}\nSaldo restante:{conta2.Saldo}");
-
+        */
     }
 
 
